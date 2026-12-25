@@ -10,7 +10,7 @@ to sampled drafts and carries the draft probabilities to the target's verifier, 
 the target's. Snapshot of the private `offload/pp4-win2` lane at `81969f70009a` (2026-10-27); full tree `lane/pp4-win2`
 (and the promotion package `lane/pp4-promote`) in [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload).
 
-**Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Drafter worker:** [dsv41-remote-dspark-drafter-3090](https://github.com/ProprietaryLegal/dsv41-remote-dspark-drafter-3090) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+**Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-sampled-drafting) · **Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Drafter worker:** [dsv41-remote-dspark-drafter-3090](https://github.com/ProprietaryLegal/dsv41-remote-dspark-drafter-3090) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
 
 <!-- pli:blurb:start -->
 
@@ -53,7 +53,10 @@ Tests: 529 passed, 146 failed or errored (distinct tests), 28 skipped (CPU only,
 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness); our directories appear as neutral absolute paths under
-`/opt/dsv41`.
+`/opt/dsv41`. Since 2026-12-25 these are placeholders too: the ids of our graphics cards (`GPU-00000001-…` to `GPU-00000004-…`; put in what `nvidia-smi -L` shows on your machine)
+and the name `window/coordinator` in `WINDOW_COORDINATOR`. Many scripts read `~/.config/dsv41/paths.sh`,
+a settings file you write yourself; the only setting they need from it is `HARNESS_PYTHON`, the path of your Python.
+The test files that reach a changed file gave the same results before and after that change.
 
 ## Licence
 
