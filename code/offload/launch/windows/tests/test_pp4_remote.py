@@ -136,7 +136,7 @@ def test_main_watchdog_is_mandatory_after_restore(tmp_path: Path, monkeypatch: p
     from offload.launch.windows import pp4_prerequisites as prereq
     from offload.prefill_maxlen.evidence import Json, record
 
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     monkeypatch.setattr(pf, 'CAMPAIGN', tmp_path)
     monkeypatch.setattr(subprocess, 'check_output', lambda argv, **kwargs: WORKER.commit if argv[1] == 'rev-parse' else '')
     monkeypatch.setattr(prereq, 'staging', lambda *args: {'worker_identity': WORKER.identity, 'markov_identity': WORKER.markov})

@@ -1,4 +1,4 @@
-"""Round 14 near-tie contract (NDM 1.1-nat ceiling) and retained Round 12 fresh-cache diagnostics."""
+"""Round 14 near-tie contract (ceiling of 1.1 nats set by the owner) and retained Round 12 fresh-cache diagnostics."""
 from __future__ import annotations
 
 import hashlib

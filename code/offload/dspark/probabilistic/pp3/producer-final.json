@@ -3,8 +3,8 @@
   "classification": "MEASURED solo synthetic logits",
   "complete": true,
   "torch": "2.12.1+cu130",
-  "uuid": "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7",
-  "source_sha256": "7a4561276a69059a4d541f3d4c2d5aa3b4a9d99b661b108908e291cb9e9c2e8c",
+  "uuid": "GPU-00000003-0000-0000-0000-000000000000",
+  "source_sha256": "e9e6a134e9ea44f38c5c59797fc8145a64b07cda49140b3b40a80628b7175ec4",
   "producer_sha256": "5f83ef3105953a92404bb6aff281e622b031d76914b73168a303d99494647036",
   "rows": [
     {

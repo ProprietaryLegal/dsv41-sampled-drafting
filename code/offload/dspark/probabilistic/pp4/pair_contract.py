@@ -15,7 +15,7 @@ CASES = tuple((batch, depth, mode) for batch in range(1, 5) for depth in (4, 5)
 
 
 def guard() -> None:
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator'
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator'
                and os.environ.get('PP4_PAIR_QUALIFICATION') == '1', 'coordinator-only physical pair qualification')
     # Full UUIDs come from the reviewed production constant, never guessed suffixes.
     from offload.launch.windows.pf1_window import WORKER_GPUS

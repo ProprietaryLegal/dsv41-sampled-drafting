@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # WRITTEN, NOT EXECUTED. Fresh versioned trees; never changes queued5fdc17a/source.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 cd "$(dirname "$0")/../../.."
 if [ "${1-}" != --execute ]; then
   echo 'DRY: pp4_admission_stage.sh --execute REVIEWED_COMMIT ADMISSION_SEED_JSON'
   echo 'Fresh versioned Sparkhead/X86host admission trees; reuse reviewed runtime/tune read-only. No HOLD/service/precheck.'
   exit 0
 fi
-[ "$#" = 3 ] && [ "${WINDOW_COORDINATOR-}" = Deepseek/coordinator ] || exit 2
+[ "$#" = 3 ] && [ "${WINDOW_COORDINATOR-}" = window/coordinator ] || exit 2
 commit=$2 seed=$3
 [[ "$commit" =~ ^[0-9a-f]{40}$ ]] && [ "$(git rev-parse HEAD)" = "$commit" ] || exit 2
 [ -z "$(git status --porcelain --untracked-files=no)" ] || exit 2

@@ -640,7 +640,7 @@ def test_main_v2_refuses_before_any_remote_action(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(subprocess, 'Popen', forbidden)
     assert w.main(['--measure-v2', 'controlled']) == 0
     assert 'PP4 v2 controlled' in capsys.readouterr().out
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     common = ['--execute', '--qualification', str(tmp_path / 'q.json'), '--expected-experiment-commit', '2' * 40]
     assert w.main([*common, '--measure-v2', 'controlled']) == 1
     assert '--rng-gate' in capsys.readouterr().err

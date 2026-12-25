@@ -27,7 +27,7 @@ Pooled change from PP2's float64 nominal q estimate is +0.000000613 retained
 tokens/round. The >=32K view still has only 66 anchors from one source and no
 interval. Maximum anchor context remains 47,084; no 150K result is claimed.
 
-MEASURED on x86host's bc62df2a at 225 W, under its exclusive flock, eight reserved
+MEASURED on x86host's 00000003 at 225 W, under its exclusive flock, eight reserved
 threads/nice 19: full scoring 50.260 s after loading, peak RSS 8.69 GiB and Torch GPU
 allocation 9.35 GiB. This duration includes diagnostics and is not serving
 latency. Required miniconda CPython 3.13.12, Torch 2.12.1/cu130, Triton 3.7.1 used

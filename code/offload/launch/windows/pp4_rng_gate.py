@@ -1,4 +1,4 @@
-"""#61161 verifier-RNG gate for PP4 windows (Fable review 2026-10-27: "keep the #61161 RNG test as a gate").
+"""#61161 verifier-RNG gate for PP4 windows (independent review 2026-10-27: "keep the #61161 RNG test as a gate").
 
 The coordinator runs it before a PP4 window, Controller CPU only:
   python -m offload.launch.windows.pp4_rng_gate --execute --out <receipt.json> --basetemp <scratch dir>

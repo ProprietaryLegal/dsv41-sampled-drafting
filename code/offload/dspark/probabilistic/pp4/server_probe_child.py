@@ -23,7 +23,7 @@ from typing import Any
 
 
 def guard() -> Path:
-    if (os.environ.get('WINDOW_COORDINATOR') != 'Deepseek/coordinator'
+    if (os.environ.get('WINDOW_COORDINATOR') != 'window/coordinator'
             or os.environ.get('PP4_SERVER_PROBE') != '1'
             or sys.executable != '/home/operator/miniconda3/bin/python3'
             or platform.node().split('.')[0].lower() not in ('x86host', 'x86host')):
@@ -42,7 +42,7 @@ def guard() -> Path:
             raise ValueError('worker source changed after parent admission: '+name)
     if hashlib.sha256(Path(os.environ['PP4_SERVER_RUNTIME']).read_bytes()).hexdigest() != identity['runtime_sha256']:
         raise ValueError('runtime manifest changed after parent admission')
-    for rank, suffix in enumerate(('c4e7a371', '7744b44b')):
+    for rank, suffix in enumerate(('00000002', '00000001')):
         fd = int(os.environ[f'PP4_SERVER_LOCK{rank}'])
         expected = (Path.home()/'dsv41-offload/locks'/f'gpu-{suffix}.lock').stat()
         actual = os.fstat(fd)

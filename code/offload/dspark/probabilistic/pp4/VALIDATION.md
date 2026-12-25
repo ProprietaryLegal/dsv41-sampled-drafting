@@ -10,7 +10,7 @@ NaN/inf/all-masked refusal and safe continuation after an invalid draw pass.
 Both physical-peer specializations compile without executing peer traffic;
 this is explicitly not physical-pair qualification.
 
-MEASURED on x86host's assigned bc62df2a at unchanged225W, CPython3.13.12,
+MEASURED on x86host's assigned 00000003 at unchanged225W, CPython3.13.12,
 Torch2.12.1+cu130. Peak RSS979,392KiB; peak CUDA allocation264,765,440B.
 Runtime5.02s in the warmed compiler cache; qualification follows the final typing-only qualifier edit. Synthetic all-positive selector
 medians (including both logical shards and Markov, excluding backbone/pair):

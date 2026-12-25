@@ -26,7 +26,7 @@ from offload.dspark.worker.sampled_fused import FusedContext
 from . import acceptance_frozen as frozen
 from .acceptance import ARM, score_sparse
 
-UUID = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+UUID = "GPU-00000003-0000-0000-0000-000000000000"
 
 
 def digest(path: Path) -> str:
@@ -57,7 +57,7 @@ def guard() -> None:
 
 
 def require_lock() -> None:
-    lock = Path.home() / "dsv41-offload/locks/gpu-bc62df2a.lock"
+    lock = Path.home() / "dsv41-offload/locks/gpu-00000003.lock"
     fd = int(os.environ["KX_FP8DENSE_LOCK_FD"])
     inherited, actual = os.fstat(fd), lock.stat()
     if (inherited.st_ino, inherited.st_dev) != (actual.st_ino, actual.st_dev):

@@ -68,7 +68,7 @@
   "family_alpha": 1e-05,
   "torch": "2.12.1+cu130",
   "triton": "3.7.1",
-  "uuid": "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7",
+  "uuid": "GPU-00000003-0000-0000-0000-000000000000",
   "source_sha256": "a2e32f6ae20f2b217574b62ff3116f38ca227eebb59139e02f7561bb184cb6dd",
   "dependency_sha256": {
     "vllm/v1/watermarking/prfs/base.py": "1228cc2d7245c4df4e0ef13b922655f5c22d659f6839f29c02fc43ed909c2072",

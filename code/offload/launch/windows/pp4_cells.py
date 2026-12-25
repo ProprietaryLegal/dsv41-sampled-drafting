@@ -51,7 +51,7 @@ CHARS_PER_TOKEN_BOUND = 8
 MIN_START_SPACING = 4096
 CUT_REGISTRATION = 'pp4-r9-per-family-public-cuts-v1'
 GREEDY_REGISTRATION = 'pp4-r14-near-tie-1p1'
-NEAR_TIE_NATS = 1.1 + 1e-3  # NDM's 1.1-nat ceiling for the drafting fix, with NBW's existing rounding allowance.
+NEAR_TIE_NATS = 1.1 + 1e-3  # the owner's 1.1-nat ceiling for the drafting fix, with NBW's existing rounding allowance.
 MODEL = 'DeepSeek-V4.1-Flash-1017-EXL3-Spark-TP2'
 
 
@@ -385,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.execute:
         print('DRY RUN: PP4 three public cells, four B1 groups/two B4 groups across two source families, T=1/top_p=1, 512 tokens; six W5/K1 greedy checks; no network or file')
         return 0
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'coordinator required')
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'coordinator required')
     ck.require(not args.output.exists(), 'fresh cell output required')
     ck.require(time.time() < args.deadline_utc, 'submission deadline reached')
     api = Http(wc.URL)

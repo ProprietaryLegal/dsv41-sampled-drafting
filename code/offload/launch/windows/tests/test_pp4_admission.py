@@ -281,7 +281,7 @@ def test_real_main_admission_receipt_requires_shared_restore_and_watch(tmp_path:
     import signal
 
     from offload.launch.windows import post_close_watch as watch
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     monkeypatch.setattr(pf, 'CAMPAIGN', tmp_path)
     monkeypatch.setattr(subprocess, 'check_output', lambda argv, **kwargs: prior.WORKER.commit if argv[1] == 'rev-parse' else '')
     monkeypatch.setattr(a, 'seed', lambda *args: {'worker_identity': prior.WORKER.identity, 'markov_identity': prior.WORKER.markov})

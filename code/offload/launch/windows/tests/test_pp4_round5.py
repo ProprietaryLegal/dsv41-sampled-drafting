@@ -170,7 +170,7 @@ def test_nearest_rank95_interval_is_preregistered() -> None:
 def test_actual_execute_refuses_budget_before_output_or_process(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str]) -> None:
     import subprocess
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     monkeypatch.setattr(b, 'pair_reserve', lambda path, expected: {'seconds': 960})
     proof = tmp_path/'primary.json'; proof.write_text('{}')
     receipt: dict[str, Json] = {'schema': 'pp4-live-admission-v1', 'source_commit': WORKER.commit,

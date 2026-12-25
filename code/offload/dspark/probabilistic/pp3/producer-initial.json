@@ -3,7 +3,7 @@
   "classification": "MEASURED solo synthetic logits",
   "complete": true,
   "torch": "2.12.1+cu130",
-  "uuid": "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7",
+  "uuid": "GPU-00000003-0000-0000-0000-000000000000",
   "source_sha256": "a166d87d9161d4d07e765d4e401a4e05a22e1d95417c7754dd55118d19862016",
   "rows": [
     {

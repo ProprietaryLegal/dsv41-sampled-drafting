@@ -237,7 +237,7 @@ def main() -> None:
     if not args.execute:
         print('DRY: owned admission API qualification only; no request/file')
         return
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'coordinator required')
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'coordinator required')
     ck.require(not args.out.exists() and time.time()+120 < args.deadline, 'fresh evidence/deadline required')
     api = Http(wc.URL)
     idle(api, args.deadline)

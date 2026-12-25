@@ -34,7 +34,7 @@ def config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> probe.Config:
     monkeypatch.setattr(probe, 'SCRATCH', tmp_path)
     monkeypatch.setattr(platform, 'node', lambda: 'x86host')
     monkeypatch.setattr(probe, 'check_memory', lambda: None)
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     c = probe.Config(tmp_path/'base', tmp_path/'candidate', 'a'*40, tmp_path/'runtime.json',
                      tmp_path/'pair.json', tmp_path/'run', 'PP4-server-cpu', 18644,
                      Path('/opt/dsv41/x86host-data/dspark'))

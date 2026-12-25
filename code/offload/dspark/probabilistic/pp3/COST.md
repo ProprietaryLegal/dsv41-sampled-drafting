@@ -5,7 +5,7 @@ production-K2 full-model replay occurred. [Frozen PP2 inputs](pp2-frozen.json)
 were read with git show from e1befc9, never refitted. [Cost model](estimate.py)
 and [machine-readable result](cost-estimate.json) preserve unknown costs as null.
 
-MEASURED on x86host's solo bc62df2a at225W, required miniconda CPython3.13,
+MEASURED on x86host's solo 00000003 at225W, required miniconda CPython3.13,
 Torch2.12.1/cu130 and Triton3.7.1; graph-replayed primitive timings:
 
 | Batch | Depth4 top32 median/p95 ms | Depth5 top32 median/p95 ms | Depth5 torch argmax median ms |

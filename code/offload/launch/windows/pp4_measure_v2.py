@@ -1,4 +1,4 @@
-"""PP4 measurement on WIN2 (R-PP4; NDM 2026-10-27 "Fairer win rule is essential. ... Do better deeper testing and measuring").
+"""PP4 measurement on WIN2 (R-PP4; asked for by the owner on 2026-10-27: a fairer win rule, deeper testing and measuring).
 
 Two registered modes, each one OFF/ON/OFF HOLD on the QUALIFIED PP4 runtime (worker tree, verifier overlay, remote_dspark):
 - controlled: s1-A / s2-B / s3-A. Fixed5 greedy drafts against fixed5 sampled drafts (Round5/6's comparison, re-decided).
@@ -472,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.execute:
         print('DRY RUN: PP4 v2 cell, six B1 waves (three repeats x two families), T=1/top_p=1, 512 tokens; no network or file')
         return 0
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'coordinator required')
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'coordinator required')
     ck.require(not args.output.exists(), 'fresh cell output required')
     ck.require(time.time() < args.deadline_utc, 'submission deadline reached')
     ck.require(args.cuts is not None and args.cell is not None and bool(args.salt), 'cell/cuts/salt required')

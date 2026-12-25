@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CPU-only prerequisite build. Run in an owned named tmux on x86host; never a unit.
 set -euo pipefail
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 umask 077
 if [[ $(hostname -s) != x86host ]]; then
   echo 'PP4 runtime builds only on x86host.' >&2

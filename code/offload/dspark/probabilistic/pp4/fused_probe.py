@@ -21,7 +21,7 @@ from ...worker.sampled import MASS, Top32
 from ...worker.sampled_fused import FusedContext
 from ...worker.tp2 import MarkovShard
 
-UUID = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+UUID = "GPU-00000003-0000-0000-0000-000000000000"
 
 
 def digest(path: Path) -> str:

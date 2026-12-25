@@ -1,4 +1,4 @@
-"""WIN2 back-to-back (chain) mode (NDM 2026-10-27: "We do not need to keep restoring production -- go window after window").
+"""WIN2 back-to-back (chain) mode (the owner, 2026-10-27: production need not be restored between two windows).
 
 Coordinator-only. A chained window still opens and closes its own HOLD and keeps every fence, quiet and absence proof;
 at a SUCCESSFUL end it leaves production DOWN (no W8 restore, no post-close watch) and writes MARKER. The next chained
@@ -12,8 +12,8 @@ reviewed scoped recovery's own HOLD) + post-close watch, clear() only on RESTORE
 and touch nothing. chain_prev_ok.sh runs that abort on any refusal while the marker is present (exit 3).
 
 Hold placeholders (WIN2-R2, coordinator rule from R-PC1/R-PP4): the tmux `dsv41-hold` session and its
-"vllm serve [DSV41-OFFLOAD hold]" sleep process stay up on both Sparks for the whole chain, so other users (NVO drama3,
-the local-law queue) never see the Sparks as free while production is down. A chained end closes only the HOLD file
+"vllm serve [DSV41-OFFLOAD hold]" sleep process stay up on both Sparks for the whole chain, so other users (another client,
+the drafting queue) never see the Sparks as free while production is down. A chained end closes only the HOLD file
 (CHAINED_CLOSE), the next chained preflight requires the placeholders present, and only the final strict W8 restore
 (window.sh close) or `abort` (whose W8 close runs window.sh close) takes them down.
 
@@ -43,7 +43,7 @@ MARKER = Path(os.environ.get('DSV41_CHAIN_MARKER') or '/opt/dsv41/campaigns/DSV4
 SCHEMA = 'dsv41-chain-v1'
 PRODUCTION_MODELS = os.environ.get('DSV41_CHAIN_PRODUCTION_URL') or 'http://HEAD_IP:8000/v1/models'
 K1_CAP = 327680
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 PLACEHOLDER_HOSTS = ('sparkhead', 'sparkworker-wired')
 # Both the tmux session and the process: `exec -a "vllm serve [DSV41-OFFLOAD hold]" sleep 86400` (hold_admission.open_script,
 # window.sh holdproc). The bracketed pattern does not match this probe's own shell, whose command line has backslashes.

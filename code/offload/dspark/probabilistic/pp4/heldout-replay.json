@@ -95,7 +95,7 @@
     "exllamav3_ext": "a5c1f12b64a29c9c2d8f960c1b7dd757ffcce106a3ad404d0fde8636e1b8b937",
     "exllamav3_ext_facc": "144af5c600272e3a2964c46b4a4cc46e7eefc7b44a632e31fb55196bac4b607f"
   },
-  "replay_sha256": "f399c5342f642ea3ec725dc3bd39f05e2b7dc1d0a79a836bee1aa354ae396d8d",
+  "replay_sha256": "c3f82894fb2a5136117f14208ee9633a66ee1eaeaa8b1dfb2cf4e08332de800e",
   "numeric_sha256": "c47cb3dfae376b8ffed48ca6c283a0a7dd9d1cfbc5d1b6e1a91b45aa8b28dcb2",
   "scoring_sha256": "c6ea2cc7b3c17ff6a69fa43944342ea1b25fbff057efa3ccd2672dbbf3f2aeb1",
   "producer_sha256": "5f83ef3105953a92404bb6aff281e622b031d76914b73168a303d99494647036",
@@ -112,7 +112,7 @@
   },
   "torch": "2.12.1+cu130",
   "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
-  "uuid": "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7",
+  "uuid": "GPU-00000003-0000-0000-0000-000000000000",
   "threads": 8,
   "python_executable": "/home/operator/miniconda3/bin/python3",
   "python_executable_sha256": "99a76dbccf8889329ca6b5180b34c0dee678e71fe51065ac9c5f0904c194308f",

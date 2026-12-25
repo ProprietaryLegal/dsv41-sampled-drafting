@@ -221,7 +221,7 @@ def hello_record(hello: Any) -> dict[str, Any]:
 
 
 if __name__ == '__main__':
-    if (os.environ.get('WINDOW_COORDINATOR') != 'Deepseek/coordinator'
+    if (os.environ.get('WINDOW_COORDINATOR') != 'window/coordinator'
             or os.environ.get('PP4_SERVER_PROBE') != '1'
             or sys.executable != '/home/operator/miniconda3/bin/python3'
             or platform.node().split('.')[0].lower() not in ('x86host', 'x86host')):

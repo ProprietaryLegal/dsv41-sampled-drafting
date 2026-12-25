@@ -292,7 +292,7 @@ def test_dry_and_missing_admission_make_no_calls(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr(subprocess, 'Popen', forbidden)
     assert w.main([]) == 0
     assert capsys.readouterr().out.startswith('DRY RUN')
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     assert w.main(['--execute']) == 1
     assert 'qualification' in capsys.readouterr().err
 

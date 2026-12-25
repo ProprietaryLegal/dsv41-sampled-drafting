@@ -94,7 +94,7 @@ class Config:
 def preflight(c: Config) -> dict[str, Any]:
     """No model import, window command, listener or production mutation."""
     require(platform.node().split('.')[0].lower() in ('x86host', 'x86host'), 'execute ON X86host only')
-    require(sys.executable == PYTHON and os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator',
+    require(sys.executable == PYTHON and os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator',
             'coordinator and qualified interpreter required')
     require(re.fullmatch('[0-9a-f]{40}', c.commit) is not None, 'full candidate commit required')
     require(re.fullmatch(r'PP4-server-[A-Za-z0-9_-]{1,40}', c.run) is not None, 'fresh PP4-server run tag required')
@@ -273,7 +273,7 @@ def owned(c: Config) -> None:
         subprocess.run(['bash', str(Path.home()/'dsv41-offload/prod_window.sh'), 'pair', 'COORD'],
                        check=True, timeout=120, stdout=log, stderr=subprocess.STDOUT)
     require(marker.read_text().splitlines()[0] == 'COORD', 'pair owner differs')
-    paths = [Path.home()/'dsv41-offload/locks'/name for name in ('gpu-c4e7a371.lock', 'gpu-7744b44b.lock')]
+    paths = [Path.home()/'dsv41-offload/locks'/name for name in ('gpu-00000002.lock', 'gpu-00000001.lock')]
     handles = [p.open('a') for p in paths]
     try:
         for handle in handles:
@@ -394,7 +394,7 @@ def main() -> None:
             'all paths required')
     c = Config(args.baseline, args.candidate, args.commit, args.runtime, args.pair_receipt, args.out, args.run, args.port, args.weights)
     if args.owned:
-        require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator' and sys.executable == PYTHON,
+        require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator' and sys.executable == PYTHON,
                 'coordinator-only child')
         owned(c)
     else:

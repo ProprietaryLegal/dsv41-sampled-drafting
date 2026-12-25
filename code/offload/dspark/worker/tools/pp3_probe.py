@@ -13,7 +13,7 @@ import torch
 
 from ..sampled import MASS, Top32
 
-UUID = "GPU-bc62df2a-59cf-9828-7d43-558d1355bab7"
+UUID = "GPU-00000003-0000-0000-0000-000000000000"
 
 
 def timing(fn: Callable[[], object], repetitions: int = 100) -> dict[str, float]:

@@ -69,7 +69,7 @@ class Image:
 
 def execute(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, image: Image) -> tuple[int, dict[str, Json]]:
     monkeypatch.setattr(urllib.request, 'urlopen', image)
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     monkeypatch.setattr(r, 'source', lambda: {'commit': 'f'*40, 'dirty': False, 'sha256': {}})
     code = r.main(['--execute', '--url', 'http://production.fixture', '--eos', str(EOS), '--out', str(tmp_path/'rehearsal')])
     return code, record(cast(Json, json.loads((tmp_path/'rehearsal'/'rehearsal.json').read_text())))
@@ -105,7 +105,7 @@ def test_needs_the_coordinator_and_a_fresh_directory(tmp_path: Path, monkeypatch
     monkeypatch.delenv('WINDOW_COORDINATOR', raising=False)
     with pytest.raises(ValueError, match='coordinator required'):
         r.main(['--execute', '--eos', '1', '--out', str(tmp_path/'x')])
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     with pytest.raises(ValueError, match='fresh rehearsal directory'):
         r.main(['--execute', '--eos', '1', '--out', str(tmp_path)])
 

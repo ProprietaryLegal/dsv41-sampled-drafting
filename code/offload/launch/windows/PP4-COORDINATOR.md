@@ -1,9 +1,9 @@
 # PP4 Round 13 coordinator sheet
 
-## Round 13 — NDM's 0.9-nat near-tie
+## Round 13 — the owner's 0.9-nat near-tie
 
-NEW PP4 experiment checks register `pp4-r13-near-tie-0p9`. NDM's instruction
-"You can loosen the nats to .9" sets the limit to 0.9 nats, with the same
+NEW PP4 experiment checks register `pp4-r13-near-tie-0p9`. The owner's decision
+of 2026-10-27 sets the limit to 0.9 nats, with the same
 1e-3 rounding allowance as NBW. This replaces Round 12's grid-step rule;
 NBW/TV1, the worker and strict W8 remain unchanged.
 
@@ -371,7 +371,7 @@ Failed restoration/deadline/watch cannot yield QUALIFIED or a review candidate.
 Inert lane reproduction:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 /home/operator/miniconda3/bin/python3 -m offload.launch.windows.pp4_window --dry-run
 bash offload/launch/windows/pp4_admission_stage.sh
 ```
@@ -383,10 +383,10 @@ full reviewed commit, public corpus/reference inputs and fresh campaign outputs.
 The following is a recipe, NOT a lane execution or clearance:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 : "${PP4_REVIEWED_COMMIT:?full independently reviewed commit}"
 : "${PP4_ADMISSION_SEED:?new-source reviewed seed file}"
-WINDOW_COORDINATOR=Deepseek/coordinator \
+WINDOW_COORDINATOR=window/coordinator \
  bash offload/launch/windows/pp4_admission_stage.sh --execute \
  "$PP4_REVIEWED_COMMIT" "$PP4_ADMISSION_SEED"
 ```

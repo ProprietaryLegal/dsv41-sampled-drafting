@@ -12,7 +12,7 @@ if [ "${1-}" != --execute ]; then
   echo 'Fresh sparkhead checkout ~/dsv41-deploy-pp4-v2-<HEAD12> + the qualified tree'"'"'s pp4-staged/verifier; nothing else.'
   exit 0
 fi
-[ "$#" = 3 ] && [ "${WINDOW_COORDINATOR-}" = Deepseek/coordinator ] || exit 2
+[ "$#" = 3 ] && [ "${WINDOW_COORDINATOR-}" = window/coordinator ] || exit 2
 head=$2 qualified=$3
 [[ "$head" =~ ^[0-9a-f]{40}$ && "$qualified" =~ ^[0-9a-f]{40}$ ]] && [ "$(git rev-parse HEAD)" = "$head" ] || exit 2
 [ -z "$(git status --porcelain --untracked-files=no)" ] || exit 2

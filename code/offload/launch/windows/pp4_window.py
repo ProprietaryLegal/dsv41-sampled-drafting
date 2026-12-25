@@ -287,8 +287,8 @@ def worker_script(native: Worker, tag: str, sampled: bool) -> str:
             f'DSPARK_SAMPLED_TOP32={int(sampled)} DSPARK_SOURCE_COMMIT={native.commit} '
             f'EXLLAMAV3_TUNE_CACHE={TUNE_CACHE}\n'
             'unset DSPARK_V1_DUMP_DIR DSPARK_WORKER_TP_EMULATE DSPARK_D2_ADAPTER\n'
-            'exec sh worker/run/gpu_locked.sh "$HOME/dsv41-offload/locks/gpu-c4e7a371.lock" '
-            '"$HOME/dsv41-offload/locks/gpu-7744b44b.lock" -- '
+            'exec sh worker/run/gpu_locked.sh "$HOME/dsv41-offload/locks/gpu-00000002.lock" '
+            '"$HOME/dsv41-offload/locks/gpu-00000001.lock" -- '
             f'{prereq.PYTHON} -u -m worker.server '
             '--tp 2 --root /opt/dsv41/x86host-data/dspark --max-model-len 1048576 '
             f'--ofl 10.202.28.1:18620 --status-file "$HOME/dsv41-offload-run/pp4/{tag}/status.json"')
@@ -613,7 +613,7 @@ class Live(pf.Live):
         # server command with the finite qualification subprocess sequence.
         prefix = worker_script(self.native, tag, True).split('exec sh worker/run/gpu_locked.sh', 1)[0]
         script = prefix + (
-            'export WINDOW_COORDINATOR=Deepseek/coordinator PP4_PAIR_QUALIFICATION=1 '
+            'export WINDOW_COORDINATOR=window/coordinator PP4_PAIR_QUALIFICATION=1 '
             'PP4_PAIR_LOCK_FD0=3 PP4_PAIR_LOCK_FD1=4\n'
             f'export PYTHONPATH={prereq.RUNTIME}/stock:{prereq.RUNTIME}/facc:{self.native.tree}:$PWD\n'
             f'export TMPDIR=/opt/dsv41/x86host-data/pp4/qualification/tmp '
@@ -621,8 +621,8 @@ class Live(pf.Live):
             'TORCH_EXTENSIONS_DIR=/opt/dsv41/x86host-data/pp4/qualification/torch_extensions '
             'CUDA_CACHE_PATH=/opt/dsv41/x86host-data/pp4/qualification/cuda_cache\n'
             'mkdir -p "$TMPDIR" "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR" "$CUDA_CACHE_PATH"\n'
-            'exec sh worker/run/gpu_locked.sh "$HOME/dsv41-offload/locks/gpu-c4e7a371.lock" '
-            '"$HOME/dsv41-offload/locks/gpu-7744b44b.lock" -- taskset -c 12-15,28-31 nice -n 19 '
+            'exec sh worker/run/gpu_locked.sh "$HOME/dsv41-offload/locks/gpu-00000002.lock" '
+            '"$HOME/dsv41-offload/locks/gpu-00000001.lock" -- taskset -c 12-15,28-31 nice -n 19 '
             f'{prereq.PYTHON} -m offload.dspark.probabilistic.pp4.pair_qualify --execute '
             f'--out {path} --commit {self.native.commit} --run {self.tag} '
             f'--deadline {self.clock()+pair_seconds-30}')
@@ -1190,7 +1190,7 @@ def validate_prior(prior: dict[str, Json], commit: str) -> None:
 
 def plan() -> str:
     registered = budget.estimate()
-    return ('DRY RUN: no command, network or write. Coordinator Deepseek/coordinator only.\n'
+    return ('DRY RUN: no command, network or write. Coordinator window/coordinator only.\n'
             'Admission: six seed gates plus six primary probes, one ON start; no calibration/headline blocks.\n'
             'Pair-only: physical qualification and strict W8 restore; no measurements.\n'
             'CONTROLLED fixed5 OFF/ON/OFF in one HOLD, same target/weights/pair; not production-exact.\n'
@@ -1214,7 +1214,7 @@ def plan_v2(mode: str) -> str:
     dry = mv2.budget_v2(mode)
     likely = mv2.budget_v2(mode, pair={'seconds': 333, 'classification': 'ILLUSTRATION: the last measured pair driver 221.5 s x 1.5'})
     names = ' / '.join(f'{n}({r})' for n, r in mv2.MODES[mode])
-    return ('DRY RUN: no command, network or write. Coordinator Deepseek/coordinator only.\n'
+    return ('DRY RUN: no command, network or write. Coordinator window/coordinator only.\n'
             f'PP4 v2 {mode}: {names} in one HOLD. {mv2.COMPARISON[mode]}.\n'
             f"Decision cells {', '.join(mv2.CELLS)}; per start {mv2.REPEATS} repeats x {mv2.WAVES_PER_REPEAT} waves (one per family), "
             'B1, T1/top_p1, forced 512 outputs, fresh salts, matched seeds 42+wave; 32k-b4 omitted.\n'
@@ -1258,7 +1258,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     native = Worker(args.worker_tree, args.worker_commit, args.worker_identity, args.worker_markov_identity)
     try:
-        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'WINDOW_COORDINATOR=Deepseek/coordinator required')
+        ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'WINDOW_COORDINATOR=window/coordinator required')
         ck.require(args.qualification is not None, 'hash-bound --qualification is mandatory; PP4 is not live-qualified')
         from offload.launch.windows import pp4_admission as live_admission
         qualified = args.expected_experiment_commit

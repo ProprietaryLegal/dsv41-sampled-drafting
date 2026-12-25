@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
             {'name': n, 'endpoint': e, 'mode': m, 'settings': settings(b)} for n, e, m, b in plan(args.eos, None)]},
             sort_keys=True))
         return 0
-    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'Deepseek/coordinator', 'coordinator required')
+    ck.require(os.environ.get('WINDOW_COORDINATOR') == 'window/coordinator', 'coordinator required')
     ck.require(not args.out.exists(), 'fresh rehearsal directory required')
     provenance = source()
     args.out.mkdir(parents=True)

@@ -1,7 +1,7 @@
 # PP4 on WIN2 (R-PP4) — fairer, deeper PP4 measurement and the production comparison
 
-NDM 2026-10-27: "Fairer win rule is essential", "Do better deeper testing and measuring", "go window after window".
-Method: Fable review row 2 ("OFF/ON/OFF, pooled accepted-per-round … and pooled ms/round; short and 32K ×3 each; keep the
+Asked for by the owner on 2026-10-27: a fairer win rule, deeper testing and measuring, and one window after the other.
+Method: independent review, row 2 ("OFF/ON/OFF, pooled accepted-per-round … and pooled ms/round; short and 32K ×3 each; keep the
 #61161 RNG test as a gate") and WIN2.md. Code: `pp4_measure_v2.py`, `pp4_window.py --measure-v2`, `pp4_rng_gate.py`,
 `PP4-production-policy.env`, `pp4_v2_stage.sh`.
 
@@ -101,11 +101,11 @@ cd <clean worktree at $H>
 PYTHONPATH=$PWD:$PWD/offload/dspark CUDA_VISIBLE_DEVICES= TMPDIR=$C/scratch/p4v2 /home/operator/miniconda3/bin/python3 \
   -m offload.launch.windows.pp4_rng_gate --execute --out $C/scratch/PP4-coord/rng-gate-${H:0:12}.json --basetemp $C/scratch/p4v2/rng
 # 2. stage the sparkhead checkout at $H (between windows; copies $Q's prepared verifier)
-WINDOW_COORDINATOR=Deepseek/coordinator bash offload/launch/windows/pp4_v2_stage.sh --execute $H $Q
+WINDOW_COORDINATOR=window/coordinator bash offload/launch/windows/pp4_v2_stage.sh --execute $H $Q
 # 3. dry plan, then the window (production-policy first; controlled may follow in the chain)
 bash offload/launch/windows/pp4_window.sh --measure-v2 production-policy
 bash offload/launch/windows/chain_prev_ok.sh "$PREV_TMUX" "$PREV_FILE"
-WINDOW_COORDINATOR=Deepseek/coordinator WINDOW_CHAIN=1 bash offload/launch/windows/pp4_window.sh --execute \
+WINDOW_COORDINATOR=window/coordinator WINDOW_CHAIN=1 bash offload/launch/windows/pp4_window.sh --execute \
   --measure-v2 production-policy --qualification "$A/admission-receipt.json" --qualified-commit $Q \
   --rng-gate $C/scratch/PP4-coord/rng-gate-${H:0:12}.json --expected-experiment-commit $H \
   --remote-repo dsv41-deploy-pp4-v2-${H:0:12} --worker-tree /opt/dsv41/x86host-data/pp4/admission-${Q:0:12}/repo \
@@ -126,7 +126,7 @@ idle wait; one control request replays the R16 probe and must come back 400), an
 
 ```bash
 cd <clean worktree at the admission commit>
-WINDOW_COORDINATOR=Deepseek/coordinator PYTHONPATH=$PWD:$PWD/offload/dspark CUDA_VISIBLE_DEVICES= \
+WINDOW_COORDINATOR=window/coordinator PYTHONPATH=$PWD:$PWD/offload/dspark CUDA_VISIBLE_DEVICES= \
   /home/operator/miniconda3/bin/python3 -m offload.launch.windows.pp4_api_rehearsal --execute \
   --url http://HEAD_IP:8000 --eos 1 --out $C/PP4-API-REHEARSAL-$(date -u +%Y%m%dT%H%M%SZ)
 ```

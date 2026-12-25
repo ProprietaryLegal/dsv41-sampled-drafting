@@ -212,7 +212,7 @@ On X86host, with both source trees staged, the reviewed runtime manifest and raw
 baseline physical receipt, and a FRESH output directory:
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 : "${PP4_PROBE_CANDIDATE:?absolute candidate checkout under X86host PP4 scratch}"
 : "${PP4_PROBE_BASELINE:?absolute separate baseline checkout under X86host PP4 scratch}"
 : "${PP4_REVIEWED_COMMIT:?full independently reviewed final Round10 commit}"
@@ -222,7 +222,7 @@ source ~/.config/ndm/paths.sh
 : "${PP4_PROBE_RUN:?fresh PP4-server- tag, <=51 characters}"
 cd "$PP4_PROBE_CANDIDATE"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD:$PWD/offload/dspark"
-WINDOW_COORDINATOR=Deepseek/coordinator \
+WINDOW_COORDINATOR=window/coordinator \
  /home/operator/miniconda3/bin/python3 -m offload.dspark.probabilistic.pp4.server_probe \
  --execute --baseline "$PP4_PROBE_BASELINE" --candidate "$PP4_PROBE_CANDIDATE" \
  --commit "$PP4_REVIEWED_COMMIT" --runtime "$PP4_PROBE_RUNTIME" \

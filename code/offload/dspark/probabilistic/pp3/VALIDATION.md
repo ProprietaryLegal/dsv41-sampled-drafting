@@ -38,7 +38,7 @@ proxy modules are not claimed newly strict-typed in their entirety. New host
 APIs are typed; Triton value specialization uses explicit dynamic tensor types.
 
 ```bash
-source ~/.config/ndm/paths.sh
+source ~/.config/dsv41/paths.sh
 export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 PP3_SCRATCH=/opt/dsv41/campaigns/DSV41-OFFLOAD/scratch/PP3
@@ -61,7 +61,7 @@ MYPYPATH=offload/dspark/probabilistic/pp3/typings \
 ```
 
 GPU commands run only on x86host, detached in a private named PP3 tmux, under
-its bc62df2a nonblocking flock, taskset12–15,28–31/nice19, eight threads,225W.
+its 00000003 nonblocking flock, taskset12–15,28–31/nice19, eight threads,225W.
 Use the locked wrapper with `--qualify` or `--oracle`; ordinary invocation runs
 the selector probe. It uses the required CPython3.13 interpreter, not production's
 CPython3.12 environment. Copy code only into x86host PP3 scratch and prepare pinned

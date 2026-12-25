@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # WRITTEN, NOT RUN by lane PP4. Offline preparation + attended coordinator staging only; never starts services or opens HOLD.
 set -euo pipefail
-source "$HOME/.config/ndm/paths.sh"
+source "$HOME/.config/dsv41/paths.sh"
 : "${HARNESS_PYTHON:?}"
 cd "$(dirname "$0")/../../.."
 if [ "${1-}" != --execute ]; then
@@ -11,7 +11,7 @@ if [ "${1-}" != --execute ]; then
   exit 0
 fi
 [ "$#" = 4 ] || { echo 'usage: pp4_stage.sh --execute COMMIT STAGING_REVIEW_JSON REVIEWED_TUNE_FILE' >&2; exit 2; }
-[ "${WINDOW_COORDINATOR-}" = Deepseek/coordinator ] || { echo 'STOP: coordinator required, before any remote action' >&2; exit 1; }
+[ "${WINDOW_COORDINATOR-}" = window/coordinator ] || { echo 'STOP: coordinator required, before any remote action' >&2; exit 1; }
 commit=$2 qualification=$3 tune=$4
 [[ "$commit" =~ ^[0-9a-f]{40}$ ]] && [ "$(git rev-parse HEAD)" = "$commit" ] || { echo 'STOP: reviewed HEAD required' >&2; exit 1; }
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo 'STOP: tracked source dirty' >&2; exit 1; }
