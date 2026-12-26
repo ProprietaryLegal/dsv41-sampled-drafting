@@ -2,13 +2,11 @@
 
 > **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
 
-> **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository carries the source as it ran then, the measurements with raw JSON, and the install guide.
+> **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository includes the serving code, measurement tables, the sparkDash JSON file and the install guide.
 
-DeepSeek-V4.1-Flash's DSpark drafter normally proposes greedy drafts. Its acceptance law, sum of min(p_target, p_draft),
-favours drafts *sampled* from the drafter's own distribution. PP4 moves the remote DSpark drafter (on two NVLinked RTX 3090s)
-to sampled drafts and carries the draft probabilities to the target's verifier, so the output distribution stays exactly
-the target's. Snapshot of the private `offload/pp4-win2` lane at `81969f70009a` (2026-10-27); full tree `lane/pp4-win2`
-(and the promotion package `lane/pp4-promote`) in [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload).
+PP4 sampled drafts on two NVLinked RTX 3090s and sent their probabilities to the target. The verifier used both distributions to preserve the target’s sampling law. The expected acceptance probability is the sum of the smaller of the two probabilities for each token.
+
+This October 27, 2026 snapshot predates the installation. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) includes the test code on `lane/pp4-win2` and the installation package on `lane/pp4-promote`.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-sampled-drafting) · **Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Drafter worker:** [dsv41-remote-dspark-drafter-3090](https://github.com/ProprietaryLegal/dsv41-remote-dspark-drafter-3090) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
 
@@ -26,7 +24,7 @@ the target's. Snapshot of the private `offload/pp4-win2` lane at `81969f70009a` 
 | Committed tokens per round, (1 + accepted) | 3.092 → 3.306 (+6.9 %; 95 % interval on the difference +5.7 to +8.2 %) | MEASURED (offline) |
 | Sampling selector cost | +0.31 ms per round at 1 user, +0.79 ms at 4 users | MEASURED |
 | Net single-user decode gain after the selector cost | +3 to +6 % | ESTIMATED |
-| End-to-end decode on hardware | not yet measured against the adaptive production schedule | — |
+| End-to-end decode on hardware | The October 28 test did not establish a speed gain over the adaptive schedule. | Hardware test |
 
 Correction: the 2026-10-27 version of this card gave +10.5 % accepted and +7.1 % delivered; those rounded 2.092 / 2.306
 before dividing. The exact figures are above.
@@ -44,19 +42,15 @@ before dividing. The exact figures are above.
 
 ## Status and tests
 
-Admission on hardware: round 16's fix to the admission proxy was confirmed on hardware on 2026-10-27; the fix for the
-admission API semantics (`81969f7`, included here) is under independent review before the next admission window. No live
-speed measurement yet. Not promoted to production.
+The admission checks passed after the proxy and API fixes. On October 29, 2026, the team installed top-32 sampling at a fixed depth of five with adaptive depth off. Both ranks and the worker passed the installation checks, including the greedy near-tie test. The installed configuration had no separate speed test against its rollback configuration.
 
 Tests: 529 passed, 146 failed or errored (distinct tests), 28 skipped (CPU only, no network). Of the failures: 84 also fail on the private source commit in the same sandbox (pre-existing: GPU, serving hosts, deployment state, git history a single-commit tree lacks, or an existing failure); 0 pass when their file runs alone; 54 need data on our hosts; 8 need files of the full tree (they pass in dsv41-offload). Per-branch results for the full tree are in `reports/tests/TESTS.md` of
 [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (`lane/pp4-win2`).
 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness); our directories appear as neutral absolute paths under
-`/opt/dsv41`. Since 2026-12-25 these are placeholders too: the ids of our graphics cards (`GPU-00000001-…` to `GPU-00000004-…`; put in what `nvidia-smi -L` shows on your machine)
-and the name `window/coordinator` in `WINDOW_COORDINATOR`. Many scripts read `~/.config/dsv41/paths.sh`,
-a settings file you write yourself; the only setting they need from it is `HARNESS_PYTHON`, the path of your Python.
-The test files that reach a changed file gave the same results before and after that change.
+`/opt/dsv41`. Replace the graphics card placeholders with local IDs and set `WINDOW_COORDINATOR` for your deployment. Supply `HARNESS_PYTHON` in `~/.config/dsv41/paths.sh`.
+The December 25 placeholder checks gave the same results before and after the changes.
 
 ## Licence
 
