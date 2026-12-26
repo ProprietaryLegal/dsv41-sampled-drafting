@@ -49,7 +49,7 @@ Tests: 529 passed, 146 failed or errored (distinct tests), 28 skipped (CPU only,
 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness); our directories appear as neutral absolute paths under
-`/opt/dsv41`. Replace the graphics card placeholders with local IDs and set `WINDOW_COORDINATOR` for your deployment. Supply `HARNESS_PYTHON` in `~/.config/dsv41/paths.sh`.
+`/opt/dsv41`. Replace the card placeholders (`GPU-00000001-…` through `GPU-00000004-…`) with IDs from `nvidia-smi -L`. Set `HARNESS_PYTHON` to your Python interpreter in `~/.config/dsv41/paths.sh`. The staging scripts require `export WINDOW_COORDINATOR=window/coordinator`.
 The December 25 placeholder checks gave the same results before and after the changes.
 
 ## Licence
