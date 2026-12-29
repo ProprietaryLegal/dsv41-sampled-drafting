@@ -1,5 +1,7 @@
 # PP4 integration (default OFF)
 
+> This is a pre-installation record. The [October 29 deployment](../../../../../README.md#status-and-tests) used top-32 sampling at fixed depth five. Its installation package is on [`lane/pp4-promote`](https://github.com/ProprietaryLegal/dsv41-offload/tree/lane/pp4-promote).
+
 `DSPARK_SAMPLED_TOP32=1` selects the new K2 worker path; the experimental
 engine still requires `VLLM_DSPARK_SAMPLED_TOP32=1` and PP3's guarded standard
 verifier ABI. No production launcher enables either switch.

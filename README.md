@@ -1,14 +1,16 @@
 # DSV41 sampled drafting (PP4): sampled DSpark drafts with exact target-side acceptance
 
-> **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+> **Retired.** PLI Labs retired DGX sPLIce for DeepSeek-V4.1-Flash-1017 on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two DGX Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2) ([weights](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)).
 
 > **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository includes the serving code, measurement tables, the sparkDash JSON file and the install guide.
 
 PP4 sampled drafts on two NVLinked RTX 3090s and sent their probabilities to the target. The verifier used both distributions to preserve the target’s sampling law. The expected acceptance probability is the sum of the smaller of the two probabilities for each token.
 
-This October 27, 2026 snapshot predates the installation. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) includes the test code on `lane/pp4-win2` and the installation package on `lane/pp4-promote`.
+This October 27, 2026 snapshot predates the installation. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) includes the [test code](https://github.com/ProprietaryLegal/dsv41-offload/tree/lane/pp4-win2) and the [installation package](https://github.com/ProprietaryLegal/dsv41-offload/tree/lane/pp4-promote). The [runtime notes](code/offload/dspark/probabilistic/pp4/RUNTIME.md) describe the separate build.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-sampled-drafting) · **Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Drafter worker:** [dsv41-remote-dspark-drafter-3090](https://github.com/ProprietaryLegal/dsv41-remote-dspark-drafter-3090) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+
+The code needs the [two-card worker](https://github.com/ProprietaryLegal/dsv41-dspark-drafter-tp2-nvlink) and the matching Spark overlay.
 
 <!-- pli:blurb:start -->
 
@@ -45,7 +47,7 @@ before dividing. The exact figures are above.
 The admission checks passed after the proxy and API fixes. On October 29, 2026, the team installed top-32 sampling at a fixed depth of five with adaptive depth off. Both ranks and the worker passed the installation checks, including the greedy near-tie test. The installed configuration had no separate speed test against its rollback configuration.
 
 Tests: 529 passed, 146 failed or errored (distinct tests), 28 skipped (CPU only, no network). Of the failures: 84 also fail on the private source commit in the same sandbox (pre-existing: GPU, serving hosts, deployment state, git history a single-commit tree lacks, or an existing failure); 0 pass when their file runs alone; 54 need data on our hosts; 8 need files of the full tree (they pass in dsv41-offload). Per-branch results for the full tree are in `reports/tests/TESTS.md` of
-[dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (`lane/pp4-win2`).
+[dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload/blob/main/reports/tests/TESTS.md) (`lane/pp4-win2`).
 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness); our directories appear as neutral absolute paths under

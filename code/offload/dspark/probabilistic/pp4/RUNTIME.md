@@ -31,7 +31,7 @@ C++/CUDA source. Its scratch setup.py loads only the build reuse hook.
 The installed CUDA 12.6 compiler does not match Torch's CUDA 13.0 build. Another
 existing environment's CUDA 13.3 compiler also fails the compiler/header
 compatibility check with its mixed headers. The build instead uses the pinned
-public compiler packages in [requirements-runtime.lock](requirements-runtime.lock):
+public compiler packages in [requirements-runtime.lock](https://github.com/ProprietaryLegal/dsv41-sampled-drafting/blob/main/code/offload/dspark/probabilistic/pp4/requirements-runtime.lock):
 
 | Package | Version |
 |---|---|
